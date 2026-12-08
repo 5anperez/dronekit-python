@@ -796,12 +796,12 @@ class HasObservers:
 
         The example below shows how to get callbacks for (global) location changes:
         ```python
-            # Callback to print the location in global frame
-            def location_callback(self, attr_name, msg):
-                print(f"Location (Global): {msg}")
+        # Callback to print the location in global frame
+        def location_callback(self, attr_name, msg):
+            print(f"Location (Global): {msg}")
 
-            # Add observer for the vehicle's current location
-            vehicle.add_attribute_listener(attr_name='global_frame', observer=location_callback)
+        # Add observer for the vehicle's current location
+        vehicle.add_attribute_listener(attr_name='global_frame', observer=location_callback)
         ```
 
         See [Vehicle State and Settings Guide](https://dronekit.netlify.app/guide/vehicle_state_and_parameters) for more information.
