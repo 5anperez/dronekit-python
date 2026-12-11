@@ -1200,11 +1200,11 @@ class Locations(HasObservers):
 
             # NOTE: WHY IS BOTH SELF AND VEHICLE CALLING THE F(X) INDIVIDUALLY??? THIS SEEMS LIKE CODE DUPLICATION AND REDUNDANT IF NOT NEEDED...
             self.notify_attribute_listeners(
-                attr_name='global_relative_frame', 
+                attr_name='global_relative_frame',
                 value=self.global_relative_frame
             )
             vehicle.notify_attribute_listeners(
-                attr_name='location.global_relative_frame', 
+                attr_name='location.global_relative_frame',
                 value=vehicle.location.global_relative_frame
             )
 
@@ -1213,11 +1213,11 @@ class Locations(HasObservers):
                 # TODO is this the proper check to do?
                 self._alt = (m.alt / 1000.0)
                 self.notify_attribute_listeners(
-                    attr_name='global_frame', 
+                    attr_name='global_frame',
                     value=self.global_frame
                 )
                 vehicle.notify_attribute_listeners(
-                    attr_name='location.global_frame', 
+                    attr_name='location.global_frame',
                     value=vehicle.location.global_frame
                 )
 
@@ -1258,7 +1258,7 @@ class Locations(HasObservers):
         This is accessed through the `Vehicle.location` attribute:
 
         ```python
-            print(f"Local Location: {vehicle.location.local_frame}")
+        print(f"Local Location: {vehicle.location.local_frame}")
         ```
 
         This location will not start to update until the vehicle is armed.
@@ -1279,8 +1279,8 @@ class Locations(HasObservers):
         This is accessed through the `Vehicle.location` attribute, e.g.,:
 
         ```python
-            print(f"Global Location: {vehicle.location.global_frame}")
-            print(f"Sea level altitude is: {vehicle.location.global_frame.alt}")
+        print(f"Global Location: {vehicle.location.global_frame}")
+        print(f"Sea level altitude is: {vehicle.location.global_frame.alt}")
         ```
 
         Its `lat` and `lon` attributes are populated shortly after GPS becomes available.
@@ -1291,12 +1291,12 @@ class Locations(HasObservers):
         `add_attribute_listener` (decorator approach shown below):
 
         ```python
-            @vehicle.on_attribute(attr_name='location.global_frame')
-            def listener(self, attr_name: str, value: Any) -> None:
-                print(f"Global: {value}")
+        @vehicle.on_attribute(attr_name='location.global_frame')
+        def listener(self, attr_name: str, value: Any) -> None:
+            print(f"Global: {value}")
 
-            # Alternatively, use decorator: 
-            @vehicle.location.on_attribute(attr_name='global_frame')
+        # Alternatively, use decorator: 
+        @vehicle.location.on_attribute(attr_name='global_frame')
         ```
         """
         return LocationGlobal(self._lat, self._lon, self._alt)
@@ -1315,8 +1315,8 @@ class Locations(HasObservers):
         This is accessed through the `Vehicle.location` attribute, e.g.,:
 
         ```python
-            print(f"Global Location (relative altitude): {vehicle.location.global_relative_frame}")
-            print(f"Altitude relative to home_location: {vehicle.location.global_relative_frame.alt}")
+        print(f"Global Location (relative altitude): {vehicle.location.global_relative_frame}")
+        print(f"Altitude relative to home_location: {vehicle.location.global_relative_frame.alt}")
         ```
         """
         return LocationGlobalRelative(self._lat, self._lon, self._relative_alt)
@@ -1342,9 +1342,9 @@ class Vehicle(HasObservers):
     `STATUSTEXT` log messages from the autopilot are handled through a separate logger. It is possible to configure the log level, formatting, etc. by accessing the logger, e.g.,:
 
     ```python
-        import logging
-        autopilot_logger = logging.getLogger('autopilot')
-        autopilot_logger.setLevel(logging.DEBUG)
+    import logging
+    autopilot_logger = logging.getLogger('autopilot')
+    autopilot_logger.setLevel(logging.DEBUG)
     ```
 
     The guide contains more detailed information on the different ways you can use the `Vehicle` class, e.g.,:
@@ -1358,8 +1358,8 @@ class Vehicle(HasObservers):
     📝
     #### NOTE:
         
-        This class currently exposes just the attributes that are most commonly used by all vehicle types. If you need to add additional attributes then subclass `Vehicle` as demonstrated in the [Create Attribute in App](https://dronekit.netlify.app/examples/create_attribute) example. 
-        ∴ please then [contribute](https://dronekit.netlify.app/contributing/contributions_api) your additions back to the project!
+    This class currently exposes just the attributes that are most commonly used by all vehicle types. If you need to add additional attributes then subclass `Vehicle` as demonstrated in the [Create Attribute in App](https://dronekit.netlify.app/examples/create_attribute) example. 
+    ∴ please then [contribute](https://dronekit.netlify.app/contributing/contributions_api) your additions back to the project!
 
     ---
     """
@@ -1444,8 +1444,8 @@ class Vehicle(HasObservers):
         @self.on_message('GLOBAL_POSITION_INT')
         def listener(self, name: str, m: Any) -> None:
             (self._vx, self._vy, self._vz) = (
-                (m.vx / 100.0), 
-                (m.vy / 100.0), 
+                (m.vx / 100.0),
+                (m.vy / 100.0),
                 (m.vz / 100.0)
             )
             # Publish the update
@@ -1685,8 +1685,8 @@ class Vehicle(HasObservers):
         @self.on_message(['HOME_POSITION'])
         def listener(self, name: str, msg: Any) -> None:
             self._home_location = LocationGlobal(
-                lat=(msg.latitude / 1.0e7), 
-                lon=(msg.longitude / 1.0e7), 
+                lat=(msg.latitude / 1.0e7),
+                lon=(msg.longitude / 1.0e7),
                 alt=(msg.altitude / 1000.0)
             )
             self.notify_attribute_listeners('home_location', self.home_location, cache=True)
@@ -2138,7 +2138,7 @@ class Vehicle(HasObservers):
     @property
     def location(self) -> Locations:
         """
-        ### The vehicle location in global, global relative and local frames (`Locations`).
+        ### The vehicle location in global, global-relative, and local frames (`Locations`).
 
         The different frames are accessed through its members:
 
@@ -2149,24 +2149,25 @@ class Vehicle(HasObservers):
         For example, to print the location in each frame for a `vehicle`:
 
         ```python
-            # Print location information for `vehicle` in all frames (default printer)
-            print(f"Global Location: {vehicle.location.global_frame}")
-            print(f"Global Location (relative altitude): {vehicle.location.global_relative_frame}")
-            print(f"Local Location: {vehicle.location.local_frame}")    #NED
+        # Print location information for `vehicle` in all frames (default printer)
+        print(f"Global Location: {vehicle.location.global_frame}")
+        print(f"Global Location (relative altitude): {vehicle.location.global_relative_frame}")
+        
+        # NED
+        print(f"Local Location: {vehicle.location.local_frame}")
 
-            # Print altitudes in the different frames (see class definitions for other available information)
-            print(f"Altitude (global frame): {vehicle.location.global_frame.alt}")
-            print(f"Altitude (global relative frame): {vehicle.location.global_relative_frame.alt}")
-            print(f"Altitude (NED frame): {vehicle.location.local_frame.down}")
+        # Print altitude in the different frames (see class definitions for other available information)
+        print(f"Altitude (global frame): {vehicle.location.global_frame.alt}")
+        print(f"Altitude (global relative frame): {vehicle.location.global_relative_frame.alt}")
+        print(f"Altitude (NED frame): {vehicle.location.local_frame.down}")
         ```
 
         ---
 
         #### 📝 NOTE:
 
-        All the location "values" (e.g. `global_frame.lat`) are initially
-        created with value = `None`. The `global_frame`, `global_relative_frame`
-        latitude and longitude values are populated shortly after initialization but `global_frame.alt` may take a few seconds longer to be updated.
+        All the location values (e.g. `global_frame.lat`) are initially created with value=`None`. 
+        The `global_frame`, `global_relative_frame` latitude and longitude values are populated shortly after initialization but `global_frame.alt` may take a few seconds longer to be updated.
         The `local_frame` does not populate until the vehicle is armed.
 
         ---
@@ -2174,28 +2175,28 @@ class Vehicle(HasObservers):
         The attribute and its members are observable. To watch for changes in all frames using a listener created using a decorator (you can also define a listener and explicitly add it).
 
         ```python
-            @vehicle.on_attribute('location')
-            def listener(self, attr_name: str, value: Any) -> None:
-                # `self`: `Vehicle` object that has been updated.
-                # `attr_name`: name of the observed attribute - 'location'
-                # `value` is the updated attribute value (a `Locations`). This can be queried for the frame information
-                print(f" Global: {value.global_frame}")
-                print(f" GlobalRelative: {value.global_relative_frame}")
-                print(f" Local: {value.local_frame}")
+        @vehicle.on_attribute('location')
+        def listener(self, attr_name: str, value: Any) -> None:
+            # `self`: `Vehicle` object that has been updated.
+            # `attr_name`: name of the observed attribute - 'location'
+            # `value` is the updated attribute value (a `Locations`). This can be queried for the frame information
+            print(f" Global: {value.global_frame}")
+            print(f" GlobalRelative: {value.global_relative_frame}")
+            print(f" Local: {value.local_frame}")
         ```
 
         To watch for changes in just one attribute (in this case `global_frame`):
 
         ```python
-            @vehicle.on_attribute(attr_name='location.global_frame')
-            def listener(self, attr_name: str, value: Any) -> None:
-                # `self`: `Locations` object that has been updated.
-                # `attr_name`: name of the observed attribute - 'global_frame'
-                # `value` is the updated attribute value.
-                print(f" Global: {value}")
+        @vehicle.on_attribute(attr_name='location.global_frame')
+        def listener(self, attr_name: str, value: Any) -> None:
+            # `self`: `Locations` object that has been updated.
+            # `attr_name`: name of the observed attribute - 'global_frame'
+            # `value` is the updated attribute value.
+            print(f" Global: {value}")
 
-            # Or watch using decorator: 
-            @vehicle.location.on_attribute(attr_name='global_frame')
+        # Or watch using decorator: 
+        @vehicle.location.on_attribute(attr_name='global_frame')
         ```
         """
         return self._location
@@ -2516,13 +2517,13 @@ class Vehicle(HasObservers):
         To read the channels from the RC transmitter:
 
         ```python
-            # Get all channel values from RC transmitter
-            print("Channel values from RC Tx:", vehicle.channels)
+        # Get all channel values from RC transmitter
+        print("Channel values from RC Tx:", vehicle.channels)
 
-            # Access channels individually
-            print("Read channels individually:")
-            print(" Ch1: %s" % vehicle.channels['1'])
-            print(" Ch2: %s" % vehicle.channels['2'])
+        # Access channels individually
+        print("Read channels individually:")
+        print(" Ch1: %s" % vehicle.channels['1'])
+        print(" Ch2: %s" % vehicle.channels['2'])
         ```
         """
         return self._channels
@@ -2539,16 +2540,16 @@ class Vehicle(HasObservers):
         AND the autopilot has set an initial home location (typically where the vehicle first gets GPS lock).
 
         ```python
-            #Connect to a vehicle object (for example, on com14)
-            vehicle = connect('com14', wait_ready=True)
+        #Connect to a vehicle object (for example, on com14)
+        vehicle = connect('com14', wait_ready=True)
 
-            # Download the vehicle waypoints (commands). Wait until download is complete.
-            cmds = vehicle.commands
-            cmds.download()
-            cmds.wait_ready()
+        # Download the vehicle waypoints (commands). Wait until download is complete.
+        cmds = vehicle.commands
+        cmds.download()
+        cmds.wait_ready()
 
-            # Get the home location
-            home = vehicle.home_location
+        # Get the home location
+        home = vehicle.home_location
         ```
 
         The `home_location` is not observable.
@@ -2562,7 +2563,7 @@ class Vehicle(HasObservers):
         ⚠️
         #### WARNING:
 
-            Setting the value will fail silently if the specified location is more than 50km from the EKF origin.
+        Setting the value will fail silently if the specified location is more than 50km from the EKF origin.
 
         ---
         """
